@@ -1,4 +1,3 @@
-const debug = require('debug')('yps.index')
 const R = require('ramda')
 const API = require('./api')
 const Format = require('./format')
@@ -28,42 +27,30 @@ class PlaylistSummary {
   }
 
   async getChannel(channelId) {
-    try {
-      let { items } = await this.api.channel(channelId)
-      let result = this.format.channel(
-        channelId,
-        items[0].snippet.title,
-        items[0].snippet.description,
-        items[0].statistics.videoCount
-      )
-      return result
-    } catch (error) {
-      throw error
-    }
+    let { items } = await this.api.channel(channelId)
+    let result = this.format.channel(
+      channelId,
+      items[0].snippet.title,
+      items[0].snippet.description,
+      items[0].statistics.videoCount
+    )
+    return result
   }
 
   // public
   async getPlaylistItems(playlistId, playlistTitle) {
-    try {
-      let { pageInfo, items } = await this.api.playlistItems(playlistId)
-      let newPlaylistTitle = await this.getPlaylistTitle(playlistId, playlistTitle)
-      const result = await this.format.playlistItems(playlistId, newPlaylistTitle, pageInfo, items)
-      return result
-    } catch (error) {
-      throw error
-    }
+    let { pageInfo, items } = await this.api.playlistItems(playlistId)
+    let newPlaylistTitle = await this.getPlaylistTitle(playlistId, playlistTitle)
+    const result = await this.format.playlistItems(playlistId, newPlaylistTitle, pageInfo, items)
+    return result
   }
 
   // public
   async getPlaylists(channelId) {
-    try {
-      let channel = await this.getChannel(channelId)
-      let { pageInfo, items } = await this.api.playlistByChannelId(channelId)
-      let result = this.format.playlists(channel, pageInfo, items)
-      return result
-    } catch (error) {
-      throw error
-    }
+    let channel = await this.getChannel(channelId)
+    let { pageInfo, items } = await this.api.playlistByChannelId(channelId)
+    let result = this.format.playlists(channel, pageInfo, items)
+    return result
   }
 
   // public
@@ -78,7 +65,7 @@ class PlaylistSummary {
 
     let result = {}
 
-    await Promise.all(promises).then(function(newPlaylists) {
+    await Promise.all(promises).then(function (newPlaylists) {
       let Filterable = (item) => item.total != 0
       result.items = R.filter(Filterable, newPlaylists)
     })

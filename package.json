@@ -7,7 +7,9 @@
     "test": "node --test --test-reporter=spec \"test/*.test.js\"",
     "test:e2e": "node --test --test-reporter=spec \"test/e2e/*.test.js\"",
     "release": "rm -rf package-lock.json && npm version minor && npm publish",
-    "patch": "rm -rf package-lock.json && npm version patch && npm publish"
+    "patch": "rm -rf package-lock.json && npm version patch && npm publish",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
   },
   "repository": {
     "type": "git",
@@ -36,6 +38,10 @@
     "node": ">= 8"
   },
   "devDependencies": {
-    "eslint": "^7.21.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
   }
 }
