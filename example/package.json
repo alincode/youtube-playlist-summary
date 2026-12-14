@@ -10,8 +10,7 @@
   "keywords": [],
   "author": "alincode <alincode@gmail.com>",
   "license": "ISC",
-  "dependencies": {
-  },
+  "dependencies": {},
   "engines": {
     "node": ">= 8"
   },

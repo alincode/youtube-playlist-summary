@@ -1,4 +1,3 @@
-const debug = require('debug')('yps.format')
 const R = require('ramda')
 
 const CHANNEL_URL_FORMAT = 'https://www.youtube.com/channel/'
