@@ -75,7 +75,7 @@ test('an unknown channel ID is rejected', async () => {
 
 test('an unknown playlist ID is rejected', async () => {
   await assert.rejects(
-    ps.getPlaylistItems('PLthisPlaylistDoesNotExist'),
+    ps.getPlaylistItems('PL0123456789ABCDEF'),
     /Request failed with status code 404: .*cannot be found/
   )
 })
