@@ -4,8 +4,8 @@
   "description": "it could help you easy to get all playlists informations.",
   "main": "index.js",
   "scripts": {
-    "test": "mocha -t 5s",
-    "coverage": "nyc --reporter=html --reporter=text mocha -t 5s",
+    "test": "node --test --test-reporter=spec \"test/*.test.js\"",
+    "coverage": "nyc --reporter=html --reporter=text node --test \"test/*.test.js\"",
     "report-coverage": "nyc report --reporter=text-lcov > coverage.lcov && codecov",
     "open": "open coverage/index.html",
     "release": "rm -rf package-lock.json && npm version minor && npm publish",
@@ -38,11 +38,8 @@
     "node": ">= 8"
   },
   "devDependencies": {
-    "chai": "^4.3.3",
     "codecov": "^3.8.1",
     "eslint": "^7.21.0",
-    "eslint-plugin-mocha": "^8.1.0",
-    "mocha": "^8.3.1",
     "nyc": "^15.0.0"
   }
 }
