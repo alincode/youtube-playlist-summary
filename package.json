@@ -5,9 +5,6 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test --test-reporter=spec \"test/*.test.js\"",
-    "coverage": "nyc --reporter=html --reporter=text node --test \"test/*.test.js\"",
-    "report-coverage": "nyc report --reporter=text-lcov > coverage.lcov && codecov",
-    "open": "open coverage/index.html",
     "release": "rm -rf package-lock.json && npm version minor && npm publish",
     "patch": "rm -rf package-lock.json && npm version patch && npm publish"
   },
@@ -38,8 +35,6 @@
     "node": ">= 8"
   },
   "devDependencies": {
-    "codecov": "^3.8.1",
-    "eslint": "^7.21.0",
-    "nyc": "^15.0.0"
+    "eslint": "^7.21.0"
   }
 }
