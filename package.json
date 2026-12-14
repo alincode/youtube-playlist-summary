@@ -1,13 +1,11 @@
 {
   "name": "youtube-playlist-summary",
-  "version": "2.1.6",
+  "version": "3.0.0",
   "description": "it could help you easy to get all playlists informations.",
   "main": "index.js",
   "scripts": {
     "test": "node --test --test-reporter=spec \"test/*.test.js\"",
     "test:e2e": "node --test --test-reporter=spec \"test/e2e/*.test.js\"",
-    "release": "rm -rf package-lock.json && npm version minor && npm publish",
-    "patch": "rm -rf package-lock.json && npm version patch && npm publish",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write ."
   },
