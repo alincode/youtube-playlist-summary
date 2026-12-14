@@ -1,19 +1,27 @@
 const debug = require('debug')('yps.api')
-const R = require('ramda')
-const axios = require('axios')
 const API_URL_BASE = 'https://www.googleapis.com/youtube/v3/'
 const maxResults = 50
+
+// GET a YouTube Data API endpoint and return the parsed JSON body.
+// Like axios, a non-2xx response throws "Request failed with status code N".
+async function get(url, params) {
+  const response = await fetch(`${url}?${new URLSearchParams(params)}`)
+  if (!response.ok) throw new Error(`Request failed with status code ${response.status}`)
+  return response.json()
+}
 
 class API {
   constructor(config) {
     this.config = config
-    this.resetToDefault = R.merge(R.__, {
+    this.resetToDefault = (params) => ({
+      ...params,
       part: 'snippet,contentDetails',
       maxResults,
       key: this.config.GOOGLE_API_KEY,
     })
 
-    this.resetToChannelDefault = R.merge(R.__, {
+    this.resetToChannelDefault = (params) => ({
+      ...params,
       part: 'snippet, statistics',
       maxResults,
       key: this.config.GOOGLE_API_KEY,
@@ -24,29 +32,25 @@ class API {
 
   async channel(channelId) {
     let params = this.resetToChannelDefault({ id: channelId })
-    const options = { url: `${API_URL_BASE}channels`, method: 'get', params }
-    let { data } = await axios(options)
+    let data = await get(`${API_URL_BASE}channels`, params)
     return data
   }
 
   async playlistById(playlistId) {
     let params = this.resetToDefault({ id: playlistId })
-    const options = { url: `${API_URL_BASE}playlists`, method: 'get', params }
-    const { data } = await axios(options)
+    const data = await get(`${API_URL_BASE}playlists`, params)
     return data
   }
 
   async playlistByChannelId(channelId) {
     let params = this.resetToDefault({ channelId })
-    const options = { url: `${API_URL_BASE}playlists`, method: 'get', params }
-    let { data } = await axios(options)
+    let data = await get(`${API_URL_BASE}playlists`, params)
     return data
   }
 
   async playlistItems(playlistId) {
     let params = this.resetToDefault({ playlistId })
-    const options = { url: `${API_URL_BASE}playlistItems`, method: 'get', params }
-    let { data } = await axios(options)
+    let data = await get(`${API_URL_BASE}playlistItems`, params)
     let { nextPageToken } = data
     while (nextPageToken) {
       debug('nextPageToken:', nextPageToken)
@@ -59,8 +63,7 @@ class API {
 
   async playlistItemsNextPage(playlistId, pageToken) {
     let params = this.resetToDefault({ playlistId, pageToken: pageToken })
-    const options = { url: `${API_URL_BASE}playlistItems`, method: 'get', params }
-    let { data } = await axios(options)
+    let data = await get(`${API_URL_BASE}playlistItems`, params)
     let { nextPageToken } = data
     return {
       items: data.items,

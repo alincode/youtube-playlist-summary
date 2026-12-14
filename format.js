@@ -1,8 +1,13 @@
-const R = require('ramda')
-
 const CHANNEL_URL_FORMAT = 'https://www.youtube.com/channel/'
 const PLAY_LIST_URL_FORMAT = 'https://www.youtube.com/playlist?list='
 const VIDEO_URL_FORMAT = 'https://www.youtube.com/watch?v='
+
+// Copy only the listed keys that exist on obj (same as ramda's pick).
+function pick(keys, obj) {
+  const result = {}
+  for (const key of keys) if (key in obj) result[key] = obj[key]
+  return result
+}
 
 class Format {
   constructor(config) {
@@ -29,17 +34,19 @@ class Format {
 
   channel(channelId, channelTitle, channelDescription, channelVideoCount) {
     let videoCount = parseInt(channelVideoCount)
-    return R.merge(this.shortChannel(channelId, channelTitle), {
+    return {
+      ...this.shortChannel(channelId, channelTitle),
       channelDescription,
       channelVideoCount: videoCount,
-    })
+    }
   }
 
   playlists(channel, pageInfo, items) {
-    return R.merge(channel, {
+    return {
+      ...channel,
       total: pageInfo.totalResults,
       items: this.pickPlaylists(items),
-    })
+    }
   }
 
   async playlistItems(playlistId, playlistTitle, pageInfo, items) {
@@ -62,7 +69,7 @@ class Format {
   pickPlaylists(items) {
     let newItems = []
     for (let item of items) {
-      let newItem = R.pick(this.config.PLAYLIST_ITEM_KEY, item.snippet)
+      let newItem = pick(this.config.PLAYLIST_ITEM_KEY, item.snippet)
       const playlistId = item.id
       newItem.playlistId = playlistId
       newItem.playlistUrl = this.getPlaylistUrl(playlistId)
@@ -74,7 +81,7 @@ class Format {
   pickPlaylistItems(items) {
     let newItems = []
     for (let item of items) {
-      let newItem = R.pick(this.config.PLAYLIST_ITEM_KEY, item.snippet)
+      let newItem = pick(this.config.PLAYLIST_ITEM_KEY, item.snippet)
       const videoId = item.snippet.resourceId.videoId
       newItem.videoId = videoId
       newItem.videoUrl = this.getVideoUrl(videoId)

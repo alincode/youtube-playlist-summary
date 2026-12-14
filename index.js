@@ -1,4 +1,3 @@
-const R = require('ramda')
 const API = require('./api')
 const Format = require('./format')
 
@@ -67,10 +66,10 @@ class PlaylistSummary {
 
     await Promise.all(promises).then(function (newPlaylists) {
       let Filterable = (item) => item.total != 0
-      result.items = R.filter(Filterable, newPlaylists)
+      result.items = newPlaylists.filter(Filterable)
     })
     let channel = await this.getChannel(channelId)
-    result = R.merge(channel, result)
+    result = { ...channel, ...result }
     return result
   }
 }
