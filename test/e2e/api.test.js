@@ -66,5 +66,16 @@ test('an invalid API key is rejected', async (t) => {
   delete process.env.GOOGLE_API_KEY
   t.after(() => (process.env.GOOGLE_API_KEY = saved))
   const bad = new PlaylistSummary({ GOOGLE_API_KEY: '123' })
-  await assert.rejects(bad.getPlaylistItems('123'), /Request failed with status code 400/)
+  await assert.rejects(bad.getPlaylistItems('123'), /Request failed with status code 400: API key not valid/)
+})
+
+test('an unknown channel ID is rejected', async () => {
+  await assert.rejects(ps.getPlaylists('UCthisChannelDoesNotExist0'), /Channel not found: UCthisChannelDoesNotExist0/)
+})
+
+test('an unknown playlist ID is rejected', async () => {
+  await assert.rejects(
+    ps.getPlaylistItems('PL0123456789ABCDEF'),
+    /Request failed with status code 404: .*cannot be found/
+  )
 })
