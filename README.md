@@ -9,53 +9,66 @@ it could help you easy to get all playlists informations.
 
 ### Requirements
 
-- node 8.x
+- Node.js 22 or later
+- A YouTube Data API v3 key ([how to get one](https://developers.google.com/youtube/v3/getting-started))
 
 ### Install
 
 ```
-$ npm install --save youtube-playlist-summary
+$ npm install youtube-playlist-summary
 ```
 
 ### Usage
 
-- [How to get Youtube API key | step by step | 2020 - YouTube](https://www.youtube.com/watch?v=sVEytWDWYwM)
-
 ```js
 const PlaylistSummary = require('youtube-playlist-summary')
-const config = {
-  GOOGLE_API_KEY: 'YOUR_GOOGLE_API_KEY', // require
-  PLAYLIST_ITEM_KEY: ['publishedAt', 'title', 'description', 'videoId', 'videoUrl'], // option
-}
 
-const ps = new PlaylistSummary(config)
+const ps = new PlaylistSummary({
+  GOOGLE_API_KEY: 'YOUR_GOOGLE_API_KEY', // required
+  PLAYLIST_ITEM_KEY: ['publishedAt', 'title', 'description', 'videoId', 'videoUrl'], // optional
+})
+
 const CHANNEL_ID = 'UCQCaS3atWyNHEy5PkDXdpNg'
-const PLAY_LIST_ID = 'PL9f8_QifuTL4CS8-OyA-4WADhkddOnRS4'
+const PLAYLIST_ID = 'PL9f8_QifuTL4CS8-OyA-4WADhkddOnRS4'
 
-ps.getPlaylistItems(PLAY_LIST_ID)
-  .then((result) => {
-    console.log(result)
-  })
-  .catch((error) => {
-    console.error(error)
-  })
-
-ps.getPlaylists(CHANNEL_ID)
-  .then((result) => {
-    console.log(result)
-  })
-  .catch((error) => {
-    console.error(error)
-  })
-
-ps.getSummary(CHANNEL_ID)
-  .then((result) => {
-    console.log(result)
-  })
-  .catch((error) => {
-    console.error(error)
-  })
+const items = await ps.getPlaylistItems(PLAYLIST_ID) // the videos of one playlist
+const playlists = await ps.getPlaylists(CHANNEL_ID) // the playlists of one channel
+const summary = await ps.getSummary(CHANNEL_ID) // every playlist of a channel, with its videos
 ```
+
+If the `GOOGLE_API_KEY` environment variable is set, it is used instead of the key in the config.
+
+### Errors
+
+Every method returns a promise that rejects with an `Error`:
+
+| Case                                  | `error.message`                                                                                                                                                        |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No API key                            | `missing required YouTube API key`                                                                                                                                     |
+| Unknown channel ID                    | `Channel not found: <channelId>`                                                                                                                                       |
+| The YouTube API answers with an error | `Request failed with status code <status>: <message from YouTube>`, for example `Request failed with status code 400: API key not valid. Please pass a valid API key.` |
+
+### Development
+
+```
+$ npm test          # offline unit tests
+$ npm run test:e2e  # tests against the real API, needs GOOGLE_API_KEY
+$ npm run lint      # ESLint and Prettier
+$ npm run format    # fix formatting
+```
+
+### Release
+
+Create a GitHub release. The `Publish` workflow then runs the tests and publishes the package to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers).
+
+### Changelog
+
+#### 3.0.0
+
+- **Breaking:** needs Node.js 22 or later.
+- **Breaking:** error messages changed (see [Errors](#errors)).
+- `getPlaylists()` and `getSummary()` now return every playlist of a channel, not only the first 50.
+- Dependencies: `axios` and `ramda` replaced with the built-in `fetch`.
 
 ## License
 
