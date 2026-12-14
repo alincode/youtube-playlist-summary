@@ -46,3 +46,13 @@ test('a non-2xx response rejects with the status code', async () => {
     message: 'Request failed with status code 400',
   })
 })
+
+test('playlistByChannelId() follows nextPageToken and joins the pages', async () => {
+  const urls = mockFetch({ body: { items: [1, 2], nextPageToken: 'T2' } }, { body: { items: [3] } })
+  const data = await new API({ GOOGLE_API_KEY: 'k' }).playlistByChannelId('UC1')
+  assert.deepEqual(data.items, [1, 2, 3])
+  assert.equal(urls.length, 2)
+  assert.equal(urls[1].pathname, '/youtube/v3/playlists')
+  assert.equal(urls[1].searchParams.get('pageToken'), 'T2')
+  assert.equal(urls[1].searchParams.get('channelId'), 'UC1')
+})
