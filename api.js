@@ -43,6 +43,13 @@ class API {
   async playlistByChannelId(channelId) {
     let params = this.resetToDefault({ channelId })
     let data = await get(`${API_URL_BASE}playlists`, params)
+    let { nextPageToken } = data
+    while (nextPageToken) {
+      debug('nextPageToken:', nextPageToken)
+      let result = await get(`${API_URL_BASE}playlists`, this.resetToDefault({ channelId, pageToken: nextPageToken }))
+      data.items = data.items.concat(result.items)
+      nextPageToken = result.nextPageToken
+    }
     return data
   }
 
