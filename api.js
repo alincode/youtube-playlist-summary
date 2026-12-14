@@ -2,8 +2,6 @@ const debug = require('debug')('yps.api')
 const API_URL_BASE = 'https://www.googleapis.com/youtube/v3/'
 const maxResults = 50
 
-// GET a YouTube Data API endpoint and return the parsed JSON body.
-// Like axios, a non-2xx response throws "Request failed with status code N".
 async function get(url, params) {
   const response = await fetch(`${url}?${new URLSearchParams(params)}`)
   if (!response.ok) throw new Error(`Request failed with status code ${response.status}`)
