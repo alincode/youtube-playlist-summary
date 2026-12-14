@@ -61,3 +61,19 @@ test('playlistByChannelId() follows nextPageToken and joins the pages', async ()
   assert.equal(urls[1].searchParams.get('pageToken'), PAGE_2_TOKEN)
   assert.equal(urls[1].searchParams.get('channelId'), CHANNEL_ID)
 })
+
+test('a non-2xx response includes the message from YouTube', async () => {
+  mockFetch({ status: 400, body: { error: { code: 400, message: 'API key not valid. Please pass a valid API key.' } } })
+  await assert.rejects(new API({ GOOGLE_API_KEY: API_KEY }).playlistById(PLAYLIST_ID), {
+    message: 'Request failed with status code 400: API key not valid. Please pass a valid API key.',
+  })
+})
+
+test('HTML tags in the YouTube message are removed', async () => {
+  const message = "The playlist identified with the request's <code>playlistId</code> parameter cannot be found."
+  mockFetch({ status: 404, body: { error: { code: 404, message } } })
+  await assert.rejects(new API({ GOOGLE_API_KEY: API_KEY }).playlistItems(PLAYLIST_ID), {
+    message:
+      "Request failed with status code 404: The playlist identified with the request's playlistId parameter cannot be found.",
+  })
+})

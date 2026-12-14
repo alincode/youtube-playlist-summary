@@ -4,7 +4,11 @@ const maxResults = 50
 
 async function get(url, params) {
   const response = await fetch(`${url}?${new URLSearchParams(params)}`)
-  if (!response.ok) throw new Error(`Request failed with status code ${response.status}`)
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}))
+    const reason = body.error?.message?.replace(/<[^>]+>/g, '')
+    throw new Error(`Request failed with status code ${response.status}${reason ? `: ${reason}` : ''}`)
+  }
   return response.json()
 }
 

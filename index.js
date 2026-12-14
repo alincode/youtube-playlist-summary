@@ -26,7 +26,8 @@ class PlaylistSummary {
   }
 
   async getChannel(channelId) {
-    let { items } = await this.api.channel(channelId)
+    let { items = [] } = await this.api.channel(channelId)
+    if (items.length === 0) throw new Error(`Channel not found: ${channelId}`)
     let result = this.format.channel(
       channelId,
       items[0].snippet.title,
