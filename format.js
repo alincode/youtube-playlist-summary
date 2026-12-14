@@ -2,7 +2,6 @@ const CHANNEL_URL_FORMAT = 'https://www.youtube.com/channel/'
 const PLAY_LIST_URL_FORMAT = 'https://www.youtube.com/playlist?list='
 const VIDEO_URL_FORMAT = 'https://www.youtube.com/watch?v='
 
-// Copy only the listed keys that exist on obj (same as ramda's pick).
 function pick(keys, obj) {
   const result = {}
   for (const key of keys) if (key in obj) result[key] = obj[key]
