@@ -19,10 +19,10 @@ class PlaylistSummary {
     this.format = new Format(this.config)
   }
 
-  async getPlaylistTitle(playlistId, playlistTitle) {
-    if (playlistTitle) return playlistTitle
+  async getPlaylistSnippet(playlistId) {
     const { items } = await this.api.playlistById(playlistId)
-    return items[0].snippet.title
+    if (items.length === 0) throw new Error(`Playlist not found: ${playlistId}`)
+    return items[0].snippet
   }
 
   async getChannel(channelId) {
@@ -40,8 +40,14 @@ class PlaylistSummary {
   // public
   async getPlaylistItems(playlistId, playlistTitle) {
     let { pageInfo, items } = await this.api.playlistItems(playlistId)
-    let newPlaylistTitle = await this.getPlaylistTitle(playlistId, playlistTitle)
-    const result = await this.format.playlistItems(playlistId, newPlaylistTitle, pageInfo, items)
+    let title = playlistTitle
+    let owner = items[0]?.snippet
+    if (!title || !owner) {
+      const playlist = await this.getPlaylistSnippet(playlistId)
+      title ||= playlist.title
+      owner ||= playlist
+    }
+    const result = await this.format.playlistItems(playlistId, title, pageInfo, items, owner)
     return result
   }
 

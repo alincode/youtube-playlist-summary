@@ -48,13 +48,13 @@ class Format {
     }
   }
 
-  async playlistItems(playlistId, playlistTitle, pageInfo, items) {
-    const channelId = items.length == 0 ? null : items[0].snippet.channelId
-    const channelTitle = items.length == 0 ? null : items[0].snippet.channelTitle
+  async playlistItems(playlistId, playlistTitle, pageInfo, items, owner = items[0]?.snippet) {
+    const channelId = owner?.channelId ?? null
+    const channelTitle = owner?.channelTitle ?? null
     return {
       channelId,
       channelTitle,
-      channelUrl: this.getChannelUrl(channelId),
+      channelUrl: channelId && this.getChannelUrl(channelId),
 
       playlistId,
       playlistTitle,

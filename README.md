@@ -45,6 +45,7 @@ Every method returns a promise that rejects with an `Error`:
 | Case                                  | `error.message`                                                                                                                                                        |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | No API key                            | `missing required YouTube API key`                                                                                                                                     |
+| Unknown playlist ID with no videos    | `Playlist not found: <playlistId>`                                                                                                                                     |
 | Unknown channel ID                    | `Channel not found: <channelId>`                                                                                                                                       |
 | The YouTube API answers with an error | `Request failed with status code <status>: <message from YouTube>`, for example `Request failed with status code 400: API key not valid. Please pass a valid API key.` |
 
