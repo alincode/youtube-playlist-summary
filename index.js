@@ -55,10 +55,11 @@ class PlaylistSummary {
 
   // public
   async getSummary(channelId) {
-    let playlists = await this.getPlaylists(channelId)
+    const { items: playlists, ...channel } = await this.getPlaylists(channelId)
+    delete channel.total
     let promises = []
 
-    for (let item of playlists.items) {
+    for (let item of playlists) {
       const promise = this.getPlaylistItems(item.playlistId, item.title, item.playlistUrl)
       promises.push(promise)
     }
@@ -69,9 +70,7 @@ class PlaylistSummary {
       let Filterable = (item) => item.total != 0
       result.items = newPlaylists.filter(Filterable)
     })
-    let channel = await this.getChannel(channelId)
-    result = { ...channel, ...result }
-    return result
+    return { ...channel, ...result }
   }
 }
 
