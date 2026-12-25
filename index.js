@@ -3,6 +3,10 @@ const Format = require('./format')
 
 const DEFAULT_PLAYLIST_ITEM_KEY = ['publishedAt', 'title', 'description', 'videoId', 'videoUrl']
 
+function parseKeys(list) {
+  return list && list.split(',').map((key) => key.trim())
+}
+
 class PlaylistSummary {
   constructor(config) {
     this.config = {}
@@ -11,10 +15,9 @@ class PlaylistSummary {
       this.config.PLAYLIST_ITEM_KEY = config.PLAYLIST_ITEM_KEY
     }
     if (process.env.GOOGLE_API_KEY) this.config.GOOGLE_API_KEY = process.env.GOOGLE_API_KEY
-    if (process.env.PLAYLIST_ITEM_KEY) this.config.PLAYLIST_ITEM_KEY = process.env.PLAYLIST_ITEM_KEY
     if (!this.config.GOOGLE_API_KEY) throw new Error('missing required YouTube API key')
     this.config.PLAYLIST_ITEM_KEY =
-      process.env.PLAYLIST_ITEM_KEY || config.PLAYLIST_ITEM_KEY || DEFAULT_PLAYLIST_ITEM_KEY
+      parseKeys(process.env.PLAYLIST_ITEM_KEY) || this.config.PLAYLIST_ITEM_KEY || DEFAULT_PLAYLIST_ITEM_KEY
     this.api = new API(this.config)
     this.format = new Format(this.config)
   }

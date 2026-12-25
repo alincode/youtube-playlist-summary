@@ -36,7 +36,7 @@ const playlists = await ps.getPlaylists(CHANNEL_ID) // the playlists of one chan
 const summary = await ps.getSummary(CHANNEL_ID) // every playlist of a channel, with its videos
 ```
 
-If the `GOOGLE_API_KEY` environment variable is set, it is used instead of the key in the config.
+If the `GOOGLE_API_KEY` environment variable is set, it is used instead of the key in the config. `PLAYLIST_ITEM_KEY` can be set the same way, as a comma-separated list such as `title,videoId`.
 
 ### Errors
 
