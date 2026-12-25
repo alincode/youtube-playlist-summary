@@ -28,8 +28,6 @@ class API {
       maxResults,
       key: this.config.GOOGLE_API_KEY,
     })
-
-    debug('config: ', this.config)
   }
 
   async channel(channelId) {
