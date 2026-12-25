@@ -63,6 +63,15 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 
 ### Changelog
 
+#### Unreleased
+
+- The API key is no longer written to the debug log.
+- `new PlaylistSummary()` works without a config when `GOOGLE_API_KEY` is set.
+- The `PLAYLIST_ITEM_KEY` environment variable is read as a comma-separated list.
+- An empty playlist now reports its channel instead of `null`.
+- `getSummary()` looks the channel up only once.
+- At most 5 requests to the YouTube API run at the same time.
+
 #### 3.0.0
 
 - **Breaking:** needs Node.js 22 or later.
