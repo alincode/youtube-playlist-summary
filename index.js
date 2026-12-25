@@ -4,7 +4,7 @@ const Format = require('./format')
 const DEFAULT_PLAYLIST_ITEM_KEY = ['publishedAt', 'title', 'description', 'videoId', 'videoUrl']
 
 class PlaylistSummary {
-  constructor(config) {
+  constructor(config = {}) {
     this.config = {}
     if (config) {
       this.config.GOOGLE_API_KEY = config.GOOGLE_API_KEY
