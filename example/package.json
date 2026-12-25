@@ -4,17 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "DEBUG=youtubePlaylistSummary node index.js",
-    "lint": "eslint ."
+    "start": "DEBUG=yps.* node index.js"
   },
   "keywords": [],
   "author": "alincode <alincode@gmail.com>",
   "license": "ISC",
   "dependencies": {},
   "engines": {
-    "node": ">= 8"
-  },
-  "devDependencies": {
-    "eslint": "^6.0.0"
+    "node": ">=22"
   }
 }
