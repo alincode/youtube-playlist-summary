@@ -1,8 +1,27 @@
 const debug = require('debug')('yps.api')
 const API_URL_BASE = 'https://www.googleapis.com/youtube/v3/'
 const maxResults = 50
+const MAX_CONCURRENT_REQUESTS = 5
 
-async function get(url, params) {
+let activeRequests = 0
+const waitingRequests = []
+
+async function withRequestSlot(task) {
+  while (activeRequests >= MAX_CONCURRENT_REQUESTS) await new Promise((resolve) => waitingRequests.push(resolve))
+  activeRequests++
+  try {
+    return await task()
+  } finally {
+    activeRequests--
+    waitingRequests.shift()?.()
+  }
+}
+
+function get(url, params) {
+  return withRequestSlot(() => request(url, params))
+}
+
+async function request(url, params) {
   const response = await fetch(`${url}?${new URLSearchParams(params)}`)
   if (!response.ok) {
     const body = await response.json().catch(() => ({}))
