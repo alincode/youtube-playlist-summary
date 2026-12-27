@@ -64,7 +64,7 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 
 ### Changelog
 
-#### Unreleased
+#### 3.0.1
 
 - The API key is no longer written to the debug log.
 - `new PlaylistSummary()` works without a config when `GOOGLE_API_KEY` is set.
