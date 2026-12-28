@@ -38,6 +38,7 @@ test('playlistItems keeps only the configured keys', async () => {
         channelTitle: 'My Channel',
         resourceId: { videoId: 'v1' },
       }),
+      contentDetails: { videoPublishedAt: '2020-05-06T07:00:00Z' },
     },
   ]
   const result = await format.playlistItems('PL1', 'First', { totalResults: 1 }, items)
@@ -51,7 +52,7 @@ test('playlistItems keeps only the configured keys', async () => {
     total: 1,
     items: [
       {
-        publishedAt: '2021-01-02T10:00:00Z',
+        publishedAt: '2020-05-06T07:00:00Z',
         title: 'A title',
         description: 'A description',
         videoId: 'v1',
@@ -59,6 +60,12 @@ test('playlistItems keeps only the configured keys', async () => {
       },
     ],
   })
+})
+
+test('publishedAt is blank when YouTube gives no publish date for the video', async () => {
+  const items = [{ snippet: snippet({ resourceId: { videoId: 'v1' } }), contentDetails: { videoId: 'v1' } }]
+  const result = await format.playlistItems('PL1', 'First', { totalResults: 1 }, items)
+  assert.equal(result.items[0].publishedAt, '')
 })
 
 test('playlistItems of an empty playlist has no channel', async () => {
