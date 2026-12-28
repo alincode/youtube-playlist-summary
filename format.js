@@ -80,7 +80,8 @@ class Format {
   pickPlaylistItems(items) {
     let newItems = []
     for (let item of items) {
-      let newItem = pick(this.config.PLAYLIST_ITEM_KEY, item.snippet)
+      const publishedAt = item.contentDetails?.videoPublishedAt ?? ''
+      let newItem = pick(this.config.PLAYLIST_ITEM_KEY, { ...item.snippet, publishedAt })
       const videoId = item.snippet.resourceId.videoId
       newItem.videoId = videoId
       newItem.videoUrl = this.getVideoUrl(videoId)

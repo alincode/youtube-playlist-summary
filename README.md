@@ -64,6 +64,10 @@ Create a GitHub release. The `Publish` workflow then runs the tests and publishe
 
 ### Changelog
 
+#### Unreleased
+
+- Fixed: `publishedAt` of a playlist video is now the date the video was published, not the date it was added to the playlist. It is an empty string when YouTube gives no date, for example for a private or deleted video.
+
 #### 3.0.1
 
 - The API key is no longer written to the debug log.
